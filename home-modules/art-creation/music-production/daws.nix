@@ -1,5 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
+  home.activation.lmms_setup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    cp ${./lmms-settings}/lmmsrc.xml ~/.lmmsrc.xml
+  '';
+
   home.packages = with pkgs; [
     lmms-full
     qt5.qtwayland # For lmms

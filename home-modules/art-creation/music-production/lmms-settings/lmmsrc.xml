@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!DOCTYPE lmms-config-file>
+<lmms configversion="3" version="1.3.0-alpha">
+  <MidiAlsaRaw device="default"/>
+  <MidiJack device="lmms"/>
+  <MidiSndio device=""/>
+  <Midialsaseq device="default"/>
+  <app loopmarkermode="dual" openlastproject="0" disablebackup="0" configured="1" language="en" nanhandler="1" nommpz="0" sololegacybehavior="0"/>
+  <audioalsa channels="2" device="pipewire"/>
+  <audioengine samplerate="44100" framesperaudiobuffer="256" mididev="ALSA-Sequencer (Advanced Linux Sound Architecture)" audiodev="SDL (Simple DirectMedia Layer)"/>
+  <audiojack clientname="lmms" output1="" output2="" input1="" input2=""/>
+  <audiooss channels="2" device="/dev/dsp"/>
+  <audiopa channels="2" device="default"/>
+  <audioportaudio outputchannels="0" outputdevice="" inputchannels="0" backend="" inputdevice=""/>
+  <audiosdl device="" inputdevice=""/>
+  <audiosndio channels="2" device=""/>
+  <audiosoundio backend="JACK" out_device_raw="no" out_device_id="Scarlett Solo 4th Gen Headphones / Line 1-2"/>
+  <midi autoquantize="0" midiautoassign="none"/>
+  <midioss device="/dev/midi"/>
+  <paths sf2dir="Music/samples" workingdir="Music/Projects/lmms/" backgroundtheme="" vstdir="Music/Projects/lmms/plugins/vst/" theme="nix-config/home-modules/art-creation/music-production/lmms-settings/gruvbox-dark-hard/" gigdir="Music/samples" ladspadir="Music/Projects/lmms/plugins/ladspa/" defaultsf2=""/>
+  <tooltips disabled="0"/>
+  <ui enablerunningautosave="0" letpreviewsfinish="0" trackdeletionwarning="0" vstalwaysontop="0" compacttrackbuttons="0" vstembedmethod="qt" mixerchanneldeletionwarning="1" autoscroll="stepped" displaywaveform="0" detachbehavior="show" animateafp="1" disableautoquit="1" saveinterval="2" oneinstrumenttrackwindow="0" smoothscroll="0" enableautosave="1" showfaderticks="0" sidebaronright="1" printnotelabels="0"/>
+  <recentfiles>
+    <file path="data:/projects/templates/default.mpt"/>
+  </recentfiles>
+  <favoriteitems/>
+</lmms>
