@@ -1,16 +1,18 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 {
-  home.activation.lmms_setup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    cp ${./lmms-settings}/lmmsrc.xml ~/.lmmsrc.xml
-  '';
+  config = lib.mkIf config.music-production.enable {
+    home.activation.lmms_setup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      cp ${./lmms-settings}/lmmsrc.xml ~/.lmmsrc.xml
+    '';
 
-  home.packages = with pkgs; [
-    lmms-full
-    qt5.qtwayland # For lmms
+    home.packages = with pkgs; [
+      lmms-full
+      qt5.qtwayland # For lmms
 
-    furnace
-    audacity # Not really a DAW, but yes
-    # reaper
-    # ardour
-  ];
+      furnace
+      audacity # Not really a DAW, but yes
+      # reaper
+      # ardour
+    ];
+  };
 }
