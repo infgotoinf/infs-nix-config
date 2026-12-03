@@ -65,7 +65,8 @@
         "x-scheme-handler/unknown" = "org.qutebrowser.qutebrowser.desktop";
 
         "application/pdf" = "org.pwmt.zathura.desktop";
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "zaread.desktop";# Thats .docx lol
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document" = "zaread.desktop"; # Thats .docx lol
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation" = "zaread.desktop"; # Thats .pptx
         "image/gif" = "org.qutebrowser.qutebrowser.desktop";
         # And yes for some reason wildcards (image/*) don't work
         "image/png" = "satty.desktop";
