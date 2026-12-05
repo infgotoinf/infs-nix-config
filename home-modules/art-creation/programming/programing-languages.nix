@@ -22,5 +22,6 @@
 
     # Docs
     # cppman
+    man-pages
   ];
 }
