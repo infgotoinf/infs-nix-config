@@ -30,4 +30,7 @@
   # programs.ghidra = {
   #   enable = true;
   # };
+
+  # Enables dev manpages
+  documentation.dev.enable = true;
 }
