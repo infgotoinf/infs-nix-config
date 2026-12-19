@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   networking.networkmanager.ensureProfiles.profiles."pc-laptop" = {
     connection = {
@@ -14,5 +15,8 @@
     };
   };
 
-  networking.interfaces.enp34s0.wakeonlan.enable = true;
+  environment.systemPackages = with pkgs; [
+    wakelan
+  ];
+  networking.interfaces.enp34s0.wakeOnLan.enable = true;
 }
