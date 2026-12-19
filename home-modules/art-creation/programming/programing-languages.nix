@@ -10,7 +10,7 @@
     gnumake
     unstable.bear
     cmake
-    # ninja
+    ninja
     # lua
     ruby
     nodejs
