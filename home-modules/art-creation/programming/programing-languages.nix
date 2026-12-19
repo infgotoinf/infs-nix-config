@@ -1,4 +1,4 @@
-{ pkgs, unstable, ... }:
+{ pkgs, unstable, lib, ... }:
 
 {
   home.packages = with pkgs; [
@@ -10,7 +10,7 @@
     gnumake
     unstable.bear
     cmake
-    ninja
+    (lib.hiPrio ninja)
     # lua
     ruby
     nodejs
