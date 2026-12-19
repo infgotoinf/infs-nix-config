@@ -13,4 +13,6 @@
       method = "disabled";
     };
   };
+
+  networking.interfaces.enp34s0.wakeonlan.enable = true;
 }

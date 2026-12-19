@@ -1,4 +1,4 @@
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, config, unstable, ... }:
 let
   # This all is to make SAM2 plugin work
   python_for_kdenlive = pkgs.python3.withPackages (ps: with ps; [
@@ -9,8 +9,8 @@ let
 in
 {
   config = lib.mkIf config.video-editing.enable {
-    home.packages = with pkgs; [
-      (pkgs.kdePackages.kdenlive.overrideAttrs (oldAttrs: {
+    home.packages = [
+      (unstable.kdePackages.kdenlive.overrideAttrs (oldAttrs: {
         # We need this to make SAM2 not crash
         postFixup = ''
           sed -i "s|^Exec=|Exec=${pkgs.steam-run-free}/bin/steam-run |" $out/share/applications/org.kde.kdenlive.desktop

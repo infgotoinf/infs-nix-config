@@ -10,7 +10,7 @@
     };
 
     home.packages = with pkgs; [
-      guitarix-vst
+      # guitarix-vst
       # surge
       surge-xt
       # bespokesynth-with-vst2
@@ -22,7 +22,7 @@
       # synthv1
       # ultrastable.lsp-plugins
       ladspaPlugins
-      calf
+      # calf
       # geonkick
       # carla
       cardinal # Crashes Kdenlive
@@ -35,9 +35,9 @@
       #   postInstall = ''
       #     cd $out/lib/vst/airwindows
       #     rm Acceleration*.so Channel*.so Console*.so ClipOnly.so curve.so \
-      #        Discontapeity.so Discontinuity.so Distortion.so Ditherbox.so DitherMe*.so DoublePaul.so Dubly.so DubPlate.so Dyno.so \
+      #        Discontapeity.so Discontinuity.so Distortion.so DoublePaul.so Dubly.so DubPlate.so Dyno.so \
       #        ElectroHat.so Elliptical.so Energy.so EveryConsole.so \
-      #        FinalClip.so HermeTrim.so HighGlossDither.so HighImpact.so \
+      #        FinalClip.so HermeTrim.so HighImpact.so \
       #        Infrasonic.so Interstage.so IronOxideClassic.so \
       #        kPlate*.so LeftoMono.so Loud.so LR*.so \
       #        MidSide.so Mojo.so Monitoring*.so MSFlipTimer.so \

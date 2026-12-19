@@ -118,8 +118,9 @@
       # Fixes the error with not being able to login in Google account
       # https://github.com/qutebrowser/qutebrowser/issues/5182
       # Fixes sites like zdoom.org that has very strong bot protection
-      content.headers.user_agent = "Mozilla/5.0 ({os_info}; rv:135.0) Gecko/20100101 Firefox/135.0";
+      # content.headers.user_agent = "Mozilla/5.0 ({os_info}; rv:135.0) Gecko/20100101 Firefox/135.0";
       # content.headers.user_agent = "Mozilla/5.0 (X11; Linux x86_64; rv:135.0) Gecko/20100101 Firefox/135.0";
+      content.headers.user_agent = "Mozilla/5.0 ({os_info}) AppleWebKit/{webkit_version} (KHTML, like Gecko) {qt_key}/{qt_version} {upstream_browser_key}/{upstream_browser_version} Safari/{webkit_version}";
 
       content.webrtc_ip_handling_policy = "default-public-and-private-interfaces";
       qt.args = [
