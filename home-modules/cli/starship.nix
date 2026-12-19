@@ -3,7 +3,6 @@
     enable = true;
     enableFishIntegration = true;
     settings = {
-      # add_newline = true;
       command_timeout = 500;
       scan_timeout = 50;
       format = let
@@ -12,7 +11,7 @@
         git_stuff = "$git_branch$git_commit$git_status";
         other_stuff = "$nix_shell";
       in ''
-        $status$cmd_duration$shlvl[\[](${color})${host_user_path}[\]](${color})$jobs${git_stuff}${other_stuff}
+        $custom$status$cmd_duration$shlvl[\[](${color})${host_user_path}[\]](${color})$jobs${git_stuff}${other_stuff}
         $character'';
 
       status = {
@@ -30,6 +29,10 @@
         style     = "blue";
         threshold = 2;
         disabled  = false;
+      };
+      custom.ssh = {
+        format = ">_ ";
+        when   = ''test -n "$SSH_CONNECTION"'';
       };
       hostname = {
         format   = "[$hostname]($style)";
@@ -95,11 +98,6 @@
         vimcmd_replace_symbol     = "%";
         vimcmd_visual_symbol      = "%";
       };
-
-      # python = {
-      #   format = " [\\($virtualenv\\)]($style)";
-      #   style  = "green";
-      # };
       nix_shell = {
         format     = " [nix]($style)";
         style      = "blue";
