@@ -13,8 +13,22 @@
     ipv6 = {
       method = "disabled";
     };
+    ethernet = {
+      wake-on-lan = 32768;
+    };
   };
-  networking.interfaces.enp34s0.wakeOnLan.enable = true;
+
+  systemd.services.wol-enp34s0 = {
+    description = "Keep Wake-on-LAN (magic) enabled on enp34s0";
+    after = [ "network.target" "NetworkManager.service" ];
+    wantedBy = [ "multi-user.target" "halt.target" "poweroff.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.ethtool}/bin/ethtool -s enp34s0 wol g";
+      ExecStop = "${pkgs.ethtool}/bin/ethtool -s enp34s0 wol g";
+    };
+  };
 
   environment.systemPackages = let
     wake-laptop = pkgs.writeShellApplication {

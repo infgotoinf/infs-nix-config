@@ -17,7 +17,6 @@
       wake-on-lan = 32768;
     };
   };
-  networking.interfaces.enp0s25.wakeOnLan.enable = true;
 
   systemd.services.wol-enp0s25 = {
     description = "Enable Wake-on-LAN (magic) on enp0s25";
