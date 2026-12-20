@@ -6,7 +6,7 @@
 {
   imports =
     [ (modulesPath + "/installer/scan/not-detected.nix")
-      ./lan.nix
+      ./lan-pc.nix
     ];
 
   has_nvidia_gpu = true;
