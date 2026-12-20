@@ -30,7 +30,8 @@
     };
   };
 
-  environment.systemPackages = let
+  environment.systemPackages =
+  let
     wake-laptop = pkgs.writeShellApplication {
       name = "wake-laptop";
       runtimeInputs = with pkgs; [

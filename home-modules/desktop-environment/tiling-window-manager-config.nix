@@ -1,5 +1,4 @@
 { pkgs, config, lib }: # Don't remove lib
-
 {
   terminal = "wezterm";
   defaultWorkspace = "workspace number 1";

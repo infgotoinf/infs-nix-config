@@ -1,5 +1,4 @@
 { pkgs, ... }:
-
 {
   stylix.targets.helix.colors.enable = false;
 

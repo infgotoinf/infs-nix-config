@@ -1,5 +1,4 @@
 { hostname, unstable, ... }:
-
 {
   systemd.services.NetworkManager-wait-online.enable = false;
 

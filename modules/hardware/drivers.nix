@@ -1,5 +1,4 @@
 { lib, config, ... }:
-
 {
   options = {
     has_nvidia_gpu = lib.mkEnableOption ''

@@ -1,5 +1,4 @@
 { pkgs, config, lib, username, ...}:
-
 {
   config = lib.mkMerge [
     {

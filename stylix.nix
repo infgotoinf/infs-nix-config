@@ -1,5 +1,4 @@
 { pkgs, nur, config, ... }:
-
 {
   stylix = {
     enable = true;
