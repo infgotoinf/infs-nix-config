@@ -28,6 +28,7 @@
       animation = "doom";
       animation_frame_delay = 10;
       auth_fails = 3;
+      animation_timeout_sec = 900;
 
       battery_id = if system_info.has_battery then
         "BAT0"
