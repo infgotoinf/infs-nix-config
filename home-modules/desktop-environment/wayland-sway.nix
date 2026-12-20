@@ -1,4 +1,4 @@
-{ lib, pkgs, config, ... }:
+{ lib, pkgs, username, config, ... }:
 let
   commonConfig = import ./tiling-window-manager-config.nix;
 
@@ -36,7 +36,7 @@ in {
           };
           startup = [
             # { command = ''${pkgs.swaybg}/bin/swaybg -c "${config.lib.stylix.colors.withHashtag.base00}"''; always = true; }
-            { command = "${pkgs.windowtolayer}/bin/windowtolayer alacritty -e weathr"; always = true; }
+            # { command = "${pkgs.windowtolayer}/bin/windowtolayer alacritty -e weathr"; always = true; }
             { command = "wezterm"; always = true; }
             # { # swayidle is here. The reason is that if you use a systemd service it fails to start
             #   # and then you have to import enviroment into it to make it work, and this also doesn't
@@ -53,9 +53,51 @@ in {
             # }
             { command = "systemctl --user import-environment SWAYSOCK WAYLAND_DISPLAY XDG_RUNTIME_DIR"; always = true; }
             { command = "systemctl --user restart xremap"; always = true; }
+            { command = "systemctl --user restart weathr-bg"; always = true; }
           ];
         } // (commonConfig {pkgs = pkgs; config = config; lib = lib;});
       };
+    };
+
+    # Moved weathr bg to systemd service so it works as expected after suspend or hibernation
+    # (owervise there will be just black screen bg)
+    systemd.user.services.weathr-bg = {
+      Unit = {
+        Description = "weathr windowtolayer background";
+        After = [ "sway-session.target" ];
+        PartOf = [ "sway-session.target" ];
+      };
+      Service = {
+        ExecStart = "${pkgs.windowtolayer}/bin/windowtolayer ${pkgs.alacritty}/bin/alacritty -e ${pkgs.weathr}/bin/weathr";
+        Restart = "on-failure";
+        RestartSec = 1;
+      };
+      Install.WantedBy = [ "sway-session.target" ];
+    };
+
+    systemd.user.services.weathr-resume-watcher = {
+      Unit = {
+        Description = "Restart weathr-bg after suspend or hibernate";
+        After = [ "sway-session.target" ];
+        PartOf = [ "sway-session.target" ];
+      };
+      Service = {
+        ExecStart = pkgs.writeShellScript "weathr-resume-watcher" ''
+          ${pkgs.glib}/bin/gdbus monitor --system \
+            --dest org.freedesktop.login1 \
+            --object-path /org/freedesktop/login1 |
+          while read -r line; do
+            case "$line" in
+              *"PrepareForSleep (false,)"*)
+                ${pkgs.coreutils}/bin/sleep 1
+                ${pkgs.systemd}/bin/systemctl --user restart weathr-bg.service
+                ;;
+            esac
+          done
+        '';
+        Restart = "always";
+      };
+      Install.WantedBy = [ "sway-session.target" ];
     };
 
     home.packages = with pkgs; [
